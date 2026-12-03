@@ -31,9 +31,17 @@ class InventoryPage:
             return filtro.is_displayed()
 
     # relacionados con el carrito
-    def agregar_al_carrito(self):
-        producto = self.get_productos()
-        producto[0].find_element(By.TAG_NAME, "button").click()
+    def agregar_al_carrito(self,nombre):
+        productos = self.get_productos()
+        for producto in productos:
+            nombre_producto = producto.find_element(By.CLASS_NAME,"inventory_item_name").text
+            if nombre_producto == nombre:
+                print(nombre_producto)
+                producto.find_element(By.TAG_NAME,"button").click()
+                return
+            
+        raise AssertionError(f"No se encontró el producto: {nombre}")
+    
 
     def ir_al_carrito(self):
         self.driver.find_element(By.CLASS_NAME, "shopping_cart_link").click()
