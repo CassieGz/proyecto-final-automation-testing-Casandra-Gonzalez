@@ -1,0 +1,10 @@
+# Entorno virtual de Python
+venv/
+
+# Caché de pruebas
+.pytest_cache/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
