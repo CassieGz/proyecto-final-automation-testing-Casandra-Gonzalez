@@ -5,28 +5,20 @@ Suite de pruebas automatizadas en **Python** con **Pytest** y **Selenium WebDriv
 ## Estructura del proyecto
 
 proyecto-final-automation-testing-Casandra-Gonzalez/
-├── data/                    # Datos de prueba (JSON y CSV)
-│   ├── products.json        # Datos de productos
-│   └── users.csv            # Datos de usuarios
-├── pages/                   # Page Objects de la interfaz web
-│   ├── cart_page.py         # Acciones y localizadores del carrito
-│   ├── inventory_page.py    # Acciones y localizadores del inventario
-│   └── login_page.py        # Acciones y localizadores del login
-├── reports/                 # Reportes generados tras ejecutar pytest
-│   └── reporte.html         # Reporte HTML generado con pytest-html
-├── tests/                   # Pruebas automatizadas de UI (Selenium + Pytest)
-│   ├── test_cart.py         # Pruebas del carrito
-│   └── test_inventory.py    # Pruebas del inventario
-├── tests_api/               # Pruebas automatizadas de API (Requests + Pytest)
-│   └── test_api.py          # Pruebas de endpoints de ReqRes
-├── utils/                   # Helpers reutilizables
-│   └── reader.py            # Lectura de datos en CSV y JSON
-├── .env.example             # Plantilla de variables de entorno
-├── .gitignore               # Archivos excluidos de Git
-├── conftest.py              # Fixtures y headers de autenticación de API
-├── pytest.ini               # Configuración de Pytest
-├── requirements.txt         # Dependencias de Python
-└── README.md                # Documentación del proyecto
+├── data/         # Datos CSV y JSON
+├── pages/        # Page Objects (UI)
+├── reports/      # Reportes pytest-html
+├── tests/        # Tests UI (Selenium)
+├── tests_api/    # Tests API (Requests)
+├── utils/        # Lector de datos
+├── venv/         # Entorno virtual
+├── .env          # Variables locales
+├── .env.example  # Plantilla .env
+├── .gitignore    # Exclusiones Git
+├── conftest.py   # Fixtures y headers
+├── pytest.ini    # Config Pytest
+├── README.md     # Documentación
+└── requirements.txt
 
 ## Requisitos previos
 
