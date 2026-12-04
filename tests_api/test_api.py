@@ -2,16 +2,11 @@
 
 import requests
 
-from conftest import get_api_headers
 
-base_url= "https://reqres.in/api"
-
-def test_get_usuario():
-   
-    header = get_api_headers()
+def test_get_usuario(base_url,api_headers):
 
     #almaceno la solicitud en variable
-    response = requests.get(f"{base_url}/users/2",headers=header)
+    response = requests.get(f"{base_url}/users/2",headers=api_headers)
 
 # niveles de validaciones de api:
     # nivel 1: estado
@@ -41,9 +36,7 @@ def test_get_usuario():
     assert response.elapsed.total_seconds() <2 
 
 #mock
-def test_crear_usuario():
-
-    header = get_api_headers()
+def test_crear_usuario(base_url,api_headers):
 
     usuario = {
         "email":"jalvarez@reqres.in",
@@ -51,7 +44,7 @@ def test_crear_usuario():
         "last_name":"Alvarez"
     }
 
-    response = requests.post(f"{base_url}/users/",headers=header, json=usuario)
+    response = requests.post(f"{base_url}/users/",headers=api_headers, json=usuario)
     #print(response.json())
     
     # nivel 1: estado
@@ -76,4 +69,18 @@ def test_crear_usuario():
     assert response.elapsed.total_seconds() <2 
 
    # nivel 6: eliminar contenido --verif con status code 204
-   #assert "application/json" not in response.headers["Content-Type"]#assert len(response.content) == 0
+   #assert "application/json" not in response.headers["Content-Type",""]#assert len(response.content) == 0
+
+def test_eliminar_usuario(base_url,api_headers):
+    url = f"{base_url}/users/2"
+    response = requests.delete(url,headers=api_headers)
+
+    # nivel 1: codigo de estado
+    assert response.status_code == 204
+    # nivel 2: encabezados 
+    assert "Content-Type" not in response.headers
+    # nivel 3 y 4: estructura y contenido -- aseguro que el paquete tiene 0 byte o len(response.content) == 0
+    assert response.content == b""
+    # nivel 5: tiempo de respuesta -- menor a 2 pasa la prueba
+    assert response.elapsed.total_seconds() <2
+

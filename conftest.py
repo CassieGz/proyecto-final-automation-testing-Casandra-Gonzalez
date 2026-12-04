@@ -1,8 +1,11 @@
 #fixtures globales para todas las pruebas --fixture permite incorporar una f en otras pruebas llamandola
 
+import base64 #codifica datos en binario utilizando cadena de caract
 import os
+import pathlib  #para trabajar con rutas de archivos
 
 import pytest
+import pytest_html
 from dotenv import load_dotenv
 from selenium import webdriver
 
@@ -12,7 +15,9 @@ from selenium import webdriver
 #inicializar el navegador
 def driver():
     #setup
-    driver = webdriver.Chrome()
+    options = webdriver.ChromeOptions()
+    options.add_argument("--incognito")
+    driver = webdriver.Chrome(options=options)
 
     driver.implicitly_wait(10)
 
@@ -21,12 +26,17 @@ def driver():
 
     #teardown
     driver.quit()
-    
+
+@pytest.fixture
+def base_url():
+    return "https://reqres.in/api"
+
 # Carga variables desde .env si el archivo existe; si no existe, no falla y usa las de la terminal
 
-load_dotenv()    
+load_dotenv()
 
-def get_api_headers():
+@pytest.fixture
+def api_headers():
     api_key = os.getenv("REQRES_API_KEY")
     if not api_key:
         raise ValueError(
@@ -36,3 +46,31 @@ def get_api_headers():
         "x-api-key": api_key,
         "Content-Type": "application/json",
     }
+
+# item y call son objetos  -- item es la prueba perse y call la info de la etapa de la prueba
+# hook captura cuando se dispara un evento
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield #guardo en una var para capturar el driver cuando falló
+    report = outcome.get_result()
+
+    # quiero tomar la captura de pantalla justo en el call(s,c,t)
+
+    if report.when == "call" and report.failed:
+        driver = item.funcargs.get("driver")
+
+        carpeta = pathlib.Path("reports/screenshots")
+        carpeta.mkdir(parents=True,exist_ok=True)
+
+        archivo = carpeta / f"{item.name}.png" #formato ruta
+        #paso de formato ruta a cadena
+        driver.save_screenshot(str(archivo))
+
+        # la img en png la incrusto en html en formato de base64
+        imagen = base64.b64decode(archivo.read_bytes()).decode("utf-8")
+        #agregar img como columna -- defino en formato de list
+        report.extras = [
+            pytest_html.extras.png(imagen,name="Screenshot")
+        ]
+
+        
