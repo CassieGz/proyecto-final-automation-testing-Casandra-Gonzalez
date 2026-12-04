@@ -4,6 +4,7 @@ Suite de pruebas automatizadas en **Python** con **Pytest** y **Selenium WebDriv
 
 ## Estructura del proyecto
 
+```text
 proyecto-final-automation-testing-Casandra-Gonzalez/
 ├── data/         # Datos CSV y JSON
 ├── pages/        # Page Objects (UI)
@@ -19,6 +20,7 @@ proyecto-final-automation-testing-Casandra-Gonzalez/
 ├── pytest.ini    # Config Pytest
 ├── README.md     # Documentación
 └── requirements.txt
+```
 
 ## Requisitos previos
 
