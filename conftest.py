@@ -4,6 +4,7 @@ import os
 
 import pytest
 import requests
+from dotenv import load_dotenv
 from selenium import webdriver
 
 #Inicializar el driver con Chrome, el implicity wait y el quit
@@ -22,13 +23,17 @@ def driver():
     #teardown
     driver.quit()
     
-    
-API_KEY = os.getenv("REQRES_API_KEY")    
+# Carga variables desde .env si el archivo existe; si no existe, no falla y usa las de la terminal
+
+load_dotenv()    
 
 def get_api_headers():
-    if not API_KEY:
-        raise ValueError("Falta configurar la variable de entorno REQRES_API_KEY")
+    api_key = os.getenv("REQRES_API_KEY")
+    if not api_key:
+        raise ValueError(
+            "Falta configurar la variable de entorno REQRES_API_KEY. Leer el README.md"
+        )
     return {
-        "x-api-key": API_KEY,
+        "x-api-key": api_key,
         "Content-Type": "application/json",
     }
