@@ -39,6 +39,8 @@ proyecto-final-automation-testing-Casandra-Gonzalez/
 ├── pytest.ini          # Config Pytest
 ├── README.md           # Documentación
 └── requirements.txt
+```
+
 Requisitos previos
 Python 3.10 o superior.
 
