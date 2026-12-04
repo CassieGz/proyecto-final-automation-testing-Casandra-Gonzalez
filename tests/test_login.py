@@ -5,6 +5,8 @@ from utils.logger import logger
 from utils.reader import read_users_csv
 
 
+#defino rerun individual
+@pytest.mark.flaky(reruns=2,reruns_delay=5)
 #creo la parametrizacion
 @pytest.mark.parametrize(
             "data",

@@ -10,6 +10,9 @@ class LoginPage:
         self.driver = driver  #self funciona como un this.
         self.wait = WebDriverWait(driver,10)
 
+    def abrir_pagina(self):
+        self.driver.get("https://www.saucedemo.com/")    
+
     def ingresar_usuario(self, usuario="standard_user"):
         self.wait.until(EC.presence_of_element_located((By.ID,"user-name"))).send_keys(usuario)
         #self.driver.find_element(By.ID,"user-name").send_keys(usuario)

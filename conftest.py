@@ -1,6 +1,6 @@
 #fixtures globales para todas las pruebas --fixture permite incorporar una f en otras pruebas llamandola
 
-import base64 #codifica datos en binario utilizando cadena de caract
+import base64  #codifica datos en binario utilizando cadena de caract
 import os
 import pathlib  #para trabajar con rutas de archivos
 
@@ -59,18 +59,20 @@ def pytest_runtest_makereport(item, call):
     if report.when == "call" and report.failed:
         driver = item.funcargs.get("driver")
 
-        carpeta = pathlib.Path("reports/screenshots")
-        carpeta.mkdir(parents=True,exist_ok=True)
+        if driver is not None:
 
-        archivo = carpeta / f"{item.name}.png" #formato ruta
-        #paso de formato ruta a cadena
-        driver.save_screenshot(str(archivo))
+            carpeta = pathlib.Path("reports/screenshots")
+            carpeta.mkdir(parents=True,exist_ok=True)
 
-        # la img en png la incrusto en html en formato de base64
-        imagen = base64.b64decode(archivo.read_bytes()).decode("utf-8")
-        #agregar img como columna -- defino en formato de list
-        report.extras = [
-            pytest_html.extras.png(imagen,name="Screenshot")
-        ]
+            archivo = carpeta / f"{item.name}.png" #formato ruta
+            #paso de formato ruta a cadena
+            driver.save_screenshot(str(archivo))
+
+            # la img en png la incrusto en html en formato de base64
+            imagen = base64.b64decode(archivo.read_bytes()).decode("utf-8")
+            #agregar img como columna -- defino en formato de list
+            report.extras = [
+                pytest_html.extras.png(imagen,name="Screenshot")
+            ]
 
         

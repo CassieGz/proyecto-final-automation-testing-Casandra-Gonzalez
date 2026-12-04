@@ -1,0 +1,11 @@
+2026-12-04 07:04:30,728 INFO talento_tech - Inicializando prueba de carrito
+2026-12-04 07:04:30,728 INFO talento_tech - Ingresando a la pagina web del carrito
+2026-12-04 07:04:31,249 INFO talento_tech - Ingresando credenciales para inicio de sesion
+2026-12-04 07:04:31,761 INFO talento_tech - sesion iniciada exitosamente
+2026-12-04 07:04:31,762 INFO talento_tech - Ingresando a la pagina de inventario
+2026-12-04 07:04:31,762 INFO talento_tech - leyendo 1er producto de json
+2026-12-04 07:04:31,763 INFO talento_tech - agregando producto del json al carrito
+2026-12-04 07:04:31,964 INFO talento_tech - Prueba de contador de carrito validada
+2026-12-04 07:04:31,965 INFO talento_tech - Redirigiendo a la pagina del carrito
+2026-12-04 07:04:32,078 INFO talento_tech - Prueba nombre producto en carrito contra JSON validada
+2026-12-04 07:04:32,090 INFO talento_tech - Prueba precio producto en carrito contra JSON validada

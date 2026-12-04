@@ -1,5 +1,6 @@
 #pruebas de api -- api key: cada user tiene la suya {"data":{},"suport":{}}
 
+import pytest_check as check
 import requests
 
 
@@ -55,15 +56,15 @@ def test_crear_usuario(base_url,api_headers):
 
     # nivel 3: estructura
     data = response.json()
-    assert "email" in data
-    assert "first_name" in data
-    assert "last_name" in data
-    assert "id" in data
+    check.is_in("email",data) # antes assert "email" in data
+    check.is_in("first_name",data) # --si ponemos "nombre" falla y cuenta la cant de fallos si hay mas
+    check.is_in("last_name",data) 
+    check.is_in("id",data) 
 
    # nivel 4: contenido
-    assert data["email"] == usuario["email"]   
-    assert data["first_name"] == usuario["first_name"]
-    assert data["last_name"] == usuario["last_name"]
+    check.equal(data["email"],usuario["email"]) # antes assert data["email"] == usuario["email"]   
+    check.equal(data["first_name"],usuario["first_name"])
+    check.equal(data["last_name"],usuario["last_name"])
 
    # nivel 5: tiempo de respuesta
     assert response.elapsed.total_seconds() <2 
