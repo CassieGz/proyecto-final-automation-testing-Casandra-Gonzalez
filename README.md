@@ -41,14 +41,15 @@ proyecto-final-automation-testing-Casandra-Gonzalez/
 └── requirements.txt
 ```
 
-##Requisitos previos
+
+## Requisitos previos
 - Python 3.10 o superior.
 
 - Google Chrome instalado (para los tests de UI con Selenium y escenarios BDD).
 
 - API key de ReqRes para los tests de API.
 
-1. Clonar, crear entorno virtual e instalar dependencias
+## 1. Clonar, crear entorno virtual e instalar dependencias
 - Clonar el repositorio desde la terminal y entrar a la carpeta:
 git clone <url_del_repo_remoto>
 cd <nombre_de_la_carpeta_del_proyecto>
@@ -64,7 +65,7 @@ Windows (CMD): venv\Scripts\activate.bat
 
 Linux / macOS: source venv/bin/activate
 
-##¿Qué se instala y cómo?
+### ¿Qué se instala y cómo?
 El proyecto utiliza pytest (ejecución de pruebas), selenium (automatización web), requests (peticiones HTTP a la API), behave (escenarios BDD en Gherkin), pytest-check (múltiples validaciones por prueba), pytest-rerunfailures (reintentos ante fallos), python-dotenv (carga de variables desde .env) y pytest-html (reportes HTML), junto con sus utilidades internas de logging (utils/logger.py), lectura de datos (utils/reader.py) y capturas (reports/screenshots/).
 
 - Desde requirements.txt (recomendado):
@@ -76,7 +77,7 @@ pip install pytest selenium requests behave pytest-check pytest-rerunfailures py
 - Actualizar requirements.txt tras instalar paquetes:
 pip freeze > requirements.txt
 
-2. Configurar REQRES_API_KEY
+## 2. Configurar REQRES_API_KEY
 Los tests de API (tests_api/test_api.py) leen la variable de entorno REQRES_API_KEY. Podés configurarla de cualquiera de estas dos formas:
 
 ### Opción A:
@@ -95,7 +96,7 @@ Windows (CMD): set REQRES_API_KEY=tu_api_key_asignada
 
 Linux / macOS (Bash/Zsh): export REQRES_API_KEY="tu_api_key_asignada"
 
-3. Ejecutar las pruebas, BDD, logging y reporte HTML
+## 3. Ejecutar las pruebas, BDD, logging y reporte HTML
 Con (venv) activado y REQRES_API_KEY configurada:
 
 - Todas las pruebas (Pytest UI + API): pytest -v
