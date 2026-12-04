@@ -4,28 +4,30 @@ Suite de pruebas automatizadas en **Python** con **Pytest** y **Selenium WebDriv
 
 ## Estructura del proyecto
 
-* `data/`
-  * `products.json`: datos de prueba de productos.
-  * `users.csv`: datos de prueba de usuarios.
-* `pages/`
-  * `cart_page.py`: Page Object del carrito.
-  * `inventory_page.py`: Page Object del inventario.
-  * `login_page.py`: Page Object del login.
-* `reports/`
-  * `reporte.html`: reporte HTML generado con `pytest-html`.
-* `tests/`
-  * `test_cart.py`: pruebas funcionales del carrito.
-  * `test_inventory.py`: pruebas funcionales del inventario.
-* `tests_api/`
-  * `test_api.py`: pruebas de API (ReqRes).
-* `utils/`
-  * `reader.py`: lectura de archivos CSV y JSON.
-* `.env.example`: plantilla de variables de entorno.
-* `.gitignore`: archivos excluidos del repositorio.
-* `conftest.py`: fixtures y configuración de headers de API.
-* `pytest.ini`: configuración de Pytest.
-* `requirements.txt`: dependencias de Python del proyecto.
-* `README.md`: documentación del proyecto.
+proyecto-final-automation-testing-Casandra-Gonzalez/
+├── data/                    # Archivos de datos de prueba (JSON y CSV)
+│   ├── products.json        # Datos de productos
+│   └── users.csv            # Datos de usuarios
+├── pages/                   # Page Objects (interacción con vistas de la app web)
+│   ├── cart_page.py         # Acciones y localizadores del carrito
+│   ├── inventory_page.py    # Acciones y localizadores del inventario
+│   └── login_page.py        # Acciones y localizadores del login
+├── reports/                 # Reportes generados tras correr pytest
+│   └── reporte.html         # Reporte HTML generado con pytest-html
+├── tests/                   # Casos de prueba automatizados de UI (Selenium + Pytest)
+│   ├── test_cart.py         # Pruebas del carrito
+│   └── test_inventory.py    # Pruebas del inventario
+├── tests_api/               # Casos de prueba automatizados de API (Requests + Pytest)
+│   └── test_api.py          # Pruebas de endpoints de ReqRes
+├── utils/                   # Funciones auxiliares y helpers reutilizables
+│   └── reader.py            # Lectura de datos desde CSV y JSON
+├── .env.example             # Plantilla de variables de entorno (sin secretos)
+├── .gitignore               # Archivos y carpetas ignorados por Git
+├── conftest.py              # Fixtures compartidas y headers de autenticación de API
+├── pytest.ini               # Configuración general de Pytest
+├── requirements.txt         # Dependencias de Python del proyecto
+└── README.md                # Documentación del proyecto
+```
 
 ## Requisitos previos
 
