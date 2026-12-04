@@ -1,6 +1,9 @@
 #fixtures globales para todas las pruebas --fixture permite incorporar una f en otras pruebas llamandola
 
+import os
+
 import pytest
+import requests
 from selenium import webdriver
 
 #Inicializar el driver con Chrome, el implicity wait y el quit
@@ -18,3 +21,14 @@ def driver():
 
     #teardown
     driver.quit()
+    
+    
+API_KEY = os.getenv("REQRES_API_KEY")    
+
+def get_api_headers():
+    if not API_KEY:
+        raise ValueError("Falta configurar la variable de entorno REQRES_API_KEY")
+    return {
+        "x-api-key": API_KEY,
+        "Content-Type": "application/json",
+    }
