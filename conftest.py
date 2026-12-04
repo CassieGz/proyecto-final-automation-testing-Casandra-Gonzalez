@@ -3,7 +3,6 @@
 import os
 
 import pytest
-import requests
 from dotenv import load_dotenv
 from selenium import webdriver
 

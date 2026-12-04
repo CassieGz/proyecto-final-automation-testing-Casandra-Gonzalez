@@ -1,71 +1,83 @@
-# Proyecto de Automatización de Pruebas - Entrega Final
+# Proyecto Final — Automation QA (UI & API)
 
-Este proyecto contiene un conjunto de pruebas automatizadas utilizando **Python**, **Selenium WebDriver** y **Pytest**, estructurado bajo el patrón de diseño **Page Object Model (POM)** para validar los flujos de inicio de sesión, catálogo de inventario y carrito de compras en la plataforma SauceDemo (Swag Labs).
+Suite de pruebas automatizadas en **Python** con **Pytest** y **Selenium WebDriver** (patrón **Page Object Model**) para pruebas funcionales de interfaz web, y **Pytest** + **Requests** para pruebas de API sobre **ReqRes**, con lectura de datos desde archivos CSV/JSON y generación de reporte HTML mediante `pytest-html`.
 
-## Requisitos Previos
+## Estructura del proyecto
 
-Antes de ejecutar las pruebas, asegúrate de tener instalado:
-- Python 3.12 o superior
-- Navegador Google Chrome actualizado
+* `data/`
+  * `products.json`: datos de prueba de productos.
+  * `users.csv`: datos de prueba de usuarios.
+* `pages/`
+  * `cart_page.py`: Page Object del carrito.
+  * `inventory_page.py`: Page Object del inventario.
+  * `login_page.py`: Page Object del login.
+* `reports/`
+  * `reporte.html`: reporte HTML generado con `pytest-html`.
+* `tests/`
+  * `test_cart.py`: pruebas funcionales del carrito.
+  * `test_inventory.py`: pruebas funcionales del inventario.
+* `tests_api/`
+  * `test_api.py`: pruebas de API (ReqRes).
+* `utils/`
+  * `reader.py`: lectura de archivos CSV y JSON.
+* `.env.example`: plantilla de variables de entorno.
+* `.gitignore`: archivos excluidos del repositorio.
+* `conftest.py`: fixtures y configuración de headers de API.
+* `pytest.ini`: configuración de Pytest.
+* `requirements.txt`: dependencias de Python del proyecto.
+* `README.md`: documentación del proyecto.
 
-## Configuración del Entorno
+## Requisitos previos
 
-Para evitar conflictos de permisos o dependencias globales, el proyecto utiliza un entorno virtual aislado (`venv`). Pasos para configurarlo en PowerShell:
+* **Python 3.10** o superior.
+* **Google Chrome** instalado (para los tests de UI con Selenium).
+* API key de [ReqRes](https://reqres.in/) para los tests de API.
 
-1. Clonar o abrir la carpeta del proyecto en tu terminal.
-2. Crear el entorno virtual (si no está creado):
-   ```powershell
-   python -m venv venv
-   ```
-3. Activar el entorno virtual:
-   ```powershell
-   .\venv\Scripts\Activate.ps1
-   ```
-   *(Nota: el prefijo `(venv)` aparecerá al inicio de la línea de comandos en la terminal).*
-4. Instalar las dependencias requeridas:
-   ```powershell
-   pip install -r requirements.txt
-   ```
-   *(O manualmente: `pip install pytest pytest-html selenium`)*
+## 1. Clonar, crear entorno virtual e instalar dependencias
 
-## Ejecución de las Pruebas
+1. **Clonar el repositorio desde la terminal y entrar a la carpeta:**
+   `git clone <url_del_repo_remoto>`
+   `cd <nombre_de_la_carpeta_del_proyecto>`.
 
-Para correr todas las pruebas del proyecto de forma simultánea, ejecuta el siguiente comando en la terminal con el entorno activo:
+2. **Crear el entorno virtual (`venv`):**
+   `python -m venv venv`
 
-```powershell
-pytest
-```
+3. **Activar el entorno virtual:**
+   * **Windows (PowerShell):** `venv\Scripts\Activate.ps1`
+   * **Windows (CMD):** `venv\Scripts\activate.bat`
+   * **Linux / macOS:** `source venv/bin/activate`
 
-## Reporte de Resultados
+4. **Qué se instala y cómo?**
+   El proyecto utiliza **pytest** (ejecución de pruebas), **selenium** (automatización web), **requests** (peticiones HTTP a la API), **python-dotenv** (carga de variables desde `.env`) y **pytest-html** (generación de reportes HTML), junto con sus dependencias.
+   * **Desde `requirements.txt` (recomendado):** `pip install -r requirements.txt`
+   * **Manual de paquetes principales (alternativa):** `pip install pytest selenium requests python-dotenv pytest-html`
 
-El proyecto está configurado mediante el archivo `pytest.ini` para generar un reporte visual interactivo de manera automática tras cada ejecución.
+## 2. Configurar `REQRES_API_KEY`
 
-Al finalizar los tests, encontrarás un archivo llamado `reporte.html` dentro de la carpeta `reports/`. Este reporte incluye:
-- Estado final de cada caso de prueba (`Passed` / `Failed`).
-- Tiempos de ejecución detallados.
-- Configuración del sistema y metadata del entorno.
+Los tests de API (`tests_api/test_api.py`) leen la variable de entorno `REQRES_API_KEY`. Podés configurarla de **cualquiera de estas dos formas**:
 
-## Estructura del Proyecto
+### Opción A: Con archivo `.env` (recomendado)
+1. Copiá `.env.example` como `.env` en la raíz del proyecto (`Copy-Item .env.example .env` en PowerShell o `cp .env.example .env` en Linux/macOS/Git Bash).
+2. Abrí `.env` y completá tu clave: `REQRES_API_KEY=tu_api_key_aqui`.
 
-```text
-proyecto-final-automation-testing-Casandra-Gonzalez/
-│
-├── pages/                 # Clases Page Object Model (locators y acciones por pantalla)
-│   ├── login_page.py      # Page Object de la pantalla de inicio de sesión
-│   ├── inventory_page.py  # Page Object del catálogo de productos
-│   └── cart_page.py       # Page Object del carrito de compras
-│
-├── tests/                 # Scripts de prueba organizados por módulo
-│   ├── test_login.py      # Casos de prueba para el flujo de autenticación
-│   ├── test_inventory.py  # Casos de prueba para la vista de productos
-│   └── test_cart.py       # Casos de prueba para el flujo del carrito
-│
-├── reports/               # Reportes HTML generados automáticamente
-│   └── reporte.html
-│
-├── conftest.py            # Fixtures globales de Pytest (inicialización y cierre del driver)
-├── pytest.ini             # Configuración global y argumentos de Pytest
-├── .gitignore             # Archivos y carpetas excluidos del control de versiones
-└── README.md              # Documentación del proyecto (este archivo)
+### Opción B: Variable temporal en la terminal (sin crear `.env`)
+Definí la variable solo para la sesión actual de la terminal antes de ejecutar `pytest`:
+* **Windows (PowerShell):** `$env:REQRES_API_KEY="tu_api_key_asignada"`
+* **Windows (CMD):** `set REQRES_API_KEY=tu_api_key_asignada`
+* **Linux / macOS (Bash/Zsh):** `export REQRES_API_KEY="tu_api_key_asignada"`
+
+## 3. Ejecutar las pruebas y generar el reporte HTML
+
+Con `(venv)` activado y `REQRES_API_KEY` configurada:
+
+* **Todas las pruebas:** `pytest -v`
+* **Solo pruebas de UI:** `pytest tests/ -v`
+* **Solo pruebas de API:** `pytest tests_api/ -v`
+* **Generar o actualizar el reporte HTML (`reports/reporte.html`) con `pytest-html`:** `pytest -v --html=reports/reporte.html --self-contained-html`
+
+## Seguridad
+
+* `.env` va en la carpeta `.gitignore`
+* El archivo `.env.example` se renombra a `.env` al clonarse y se edita la api-key con la asignada por https://reqres.in/
 ```
 
