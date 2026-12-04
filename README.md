@@ -51,71 +51,117 @@ proyecto-final-automation-testing-Casandra-Gonzalez/
 
 ## 1. Clonar, crear entorno virtual e instalar dependencias
 - Clonar el repositorio desde la terminal y entrar a la carpeta:
+  
+```bash
 git clone <url_del_repo_remoto>
 cd <nombre_de_la_carpeta_del_proyecto>
-
+```
 - Crear el entorno virtual (venv):
+```bash
 python -m venv venv
-
+```
 - Activar el entorno virtual:
 
-Windows (PowerShell): venv\Scripts\Activate.ps1
-
-Windows (CMD): venv\Scripts\activate.bat
-
-Linux / macOS: source venv/bin/activate
-
+Windows (PowerShell):
+```bash
+venv\Scripts\Activate.ps1
+```
+Windows (CMD):
+```bash
+venv\Scripts\activate.bat
+```
+Linux / macOS:
+```bash
+source venv/bin/activate
+```
 ### ¿Qué se instala y cómo?
 El proyecto utiliza pytest (ejecución de pruebas), selenium (automatización web), requests (peticiones HTTP a la API), behave (escenarios BDD en Gherkin), pytest-check (múltiples validaciones por prueba), pytest-rerunfailures (reintentos ante fallos), python-dotenv (carga de variables desde .env) y pytest-html (reportes HTML), junto con sus utilidades internas de logging (utils/logger.py), lectura de datos (utils/reader.py) y capturas (reports/screenshots/).
 
 - Desde requirements.txt (recomendado):
+
+```bash  
 pip install -r requirements.txt
-
+```
 - Manual de paquetes principales (alternativa):
-pip install pytest selenium requests behave pytest-check pytest-rerunfailures python-dotenv pytest-html
 
+```bash
+pip install pytest selenium requests behave pytest-check pytest-rerunfailures python-dotenv pytest-html
+```
 - Actualizar requirements.txt tras instalar paquetes:
+
+```bash
 pip freeze > requirements.txt
+```
 
 ## 2. Configurar REQRES_API_KEY
 Los tests de API (tests_api/test_api.py) leen la variable de entorno REQRES_API_KEY. Podés configurarla de cualquiera de estas dos formas:
 
 ### Opción A:
 Con archivo .env (recomendado)
-Copiá .env.example como .env en la raíz del proyecto (Copy-Item .env.example .env en PowerShell o cp .env.example .env en Linux/macOS/Git Bash).
+Copiá .env.example como .env en la raíz del proyecto
+```bash
+PowerShell
+   Copy-Item .env.example .env
+Linux/macOS/Git Bash
+   cp .env.example .env
+```
+Abrí .env y completá tu clave:
 
-Abrí .env y completá tu clave: REQRES_API_KEY=tu_api_key_aqui.
+```bash
+REQRES_API_KEY=tu_api_key_aqui.
+```
 
 ### Opción B:
 Variable temporal en la terminal (sin crear .env)
 Definí la variable solo para la sesión actual de la terminal antes de ejecutar pytest:
 
-Windows (PowerShell): $env:REQRES_API_KEY="tu_api_key_asignada"
-
-Windows (CMD): set REQRES_API_KEY=tu_api_key_asignada
-
-Linux / macOS (Bash/Zsh): export REQRES_API_KEY="tu_api_key_asignada"
-
+Windows (PowerShell):
+```bash
+$env:REQRES_API_KEY="tu_api_key_asignada"
+```
+Windows (CMD):
+```bash
+set REQRES_API_KEY=tu_api_key_asignada
+```
+Linux / macOS (Bash/Zsh):
+```bash
+export REQRES_API_KEY="tu_api_key_asignada"
+```
 ## 3. Ejecutar las pruebas, BDD, logging y reporte HTML
 Con (venv) activado y REQRES_API_KEY configurada:
 
-- Todas las pruebas (Pytest UI + API): pytest -v
+- Todas las pruebas (Pytest UI + API): 
+```bash
+pytest -v
+```
 
-- Solo pruebas de UI: pytest tests/ -v
+- Solo pruebas de UI:
+```bash
+pytest tests/ -v
+```
 
-- Solo pruebas de API: pytest tests_api/ -v
+- Solo pruebas de API:
+```bash
+pytest tests_api/ -v
+```
 
 - Pruebas con reintentos ante fallos
+```bash  
 (pytest-rerunfailures): pytest -v --reruns 2 --reruns-delay 5
+```
 
-- Escenarios BDD en Gherkin (Behave): behave
-
+- Escenarios BDD en Gherkin (Behave):
+```bash
+behave
+```
 - Generar o actualizar el reporte HTML (reports/reporte.html) con pytest-html:
+```bash
 pytest -v --html=reports/reporte.html --self-contained-html
+```
 
 - Los registros de ejecución se generan en logs/ (creándose la carpeta automáticamente si no existe) y las capturas de pantalla ante fallos se guardan en reports/screenshots/.
 
 ##Seguridad
-.env va en .gitignore
+- .env va en .gitignore
 
-El archivo .env.example se copia/renombra a .env después de clonar y se edita la api-key con la asignada por https://reqres.in/
+- El archivo .env.example se copia/renombra a .env después de clonar y se edita la api-key con la asignada por https://reqres.in/
