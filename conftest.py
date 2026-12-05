@@ -73,10 +73,10 @@ def pytest_runtest_makereport(item, call):
             driver.save_screenshot(str(archivo))
 
             # la img en png la incrusto en html en formato de base64
-            imagen = base64.b64decode(archivo.read_bytes()).decode("utf-8")
-            #agregar img como columna -- defino en formato de list
-            report.extras = [
-                pytest_html.extras.png(imagen,name="Screenshot")
-            ]
+           # Codifica los bytes PNG a base64 (no decodificar)
+            imagen = base64.b64encode(archivo.read_bytes()).decode("utf-8")
+            extras = getattr(report, "extras", [])
+            extras.append(pytest_html.extras.png(imagen, name="Screenshot"))
+            report.extras = extras
 
         

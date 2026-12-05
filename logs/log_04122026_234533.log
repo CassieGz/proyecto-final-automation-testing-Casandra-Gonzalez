@@ -1,0 +1,32 @@
+2026-12-04 23:45:38,934 INFO talento_tech - Inicializando prueba de carrito
+2026-12-04 23:45:38,934 INFO talento_tech - Ingresando a la pagina web del carrito
+2026-12-04 23:45:39,309 INFO talento_tech - Ingresando credenciales para inicio de sesion
+2026-12-04 23:45:39,554 INFO talento_tech - sesion iniciada exitosamente
+2026-12-04 23:45:39,554 INFO talento_tech - Ingresando a la pagina de inventario
+2026-12-04 23:45:39,554 INFO talento_tech - leyendo 1er producto de json
+2026-12-04 23:45:39,554 INFO talento_tech - agregando producto del json al carrito
+2026-12-04 23:45:39,743 INFO talento_tech - Prueba de contador de carrito validada
+2026-12-04 23:45:39,743 INFO talento_tech - Redirigiendo a la pagina del carrito
+2026-12-04 23:45:39,863 INFO talento_tech - Prueba nombre producto en carrito contra JSON validada
+2026-12-04 23:45:39,899 INFO talento_tech - Prueba precio producto en carrito contra JSON validada
+2026-12-04 23:45:43,371 INFO talento_tech - Inicializando prueba de inventario
+2026-12-04 23:45:43,371 INFO talento_tech - Ingresando a la pagina web
+2026-12-04 23:45:43,727 INFO talento_tech - Ingresando credenciales para inicio de sesion
+2026-12-04 23:45:43,934 INFO talento_tech - sesion iniciada exitosamente
+2026-12-04 23:45:43,994 INFO talento_tech - Productos de la pagina web obtenidos
+2026-12-04 23:45:43,996 INFO talento_tech - Prueba de cantidad de productos validada
+2026-12-04 23:45:44,049 INFO talento_tech - Prueba de integridad de informacion del primer producto validada
+2026-12-04 23:45:44,081 INFO talento_tech - Prueba menu visible de la pagina validada
+2026-12-04 23:45:44,095 INFO talento_tech - Prueba de visibilidad del filtro validada
+2026-12-04 23:45:46,853 INFO talento_tech - Iniciando prueba de login
+2026-12-04 23:45:47,349 INFO talento_tech - Pagina abierta correctamente
+2026-12-04 23:45:47,568 INFO talento_tech - Ingreso de credenciales
+2026-12-04 23:45:47,627 INFO talento_tech - Login exitoso
+2026-12-04 23:45:50,391 INFO talento_tech - Iniciando prueba de login
+2026-12-04 23:45:50,679 INFO talento_tech - Pagina abierta correctamente
+2026-12-04 23:45:50,871 INFO talento_tech - Ingreso de credenciales
+2026-12-04 23:45:50,899 INFO talento_tech - Prueba de mensaje de error valida
+2026-12-04 23:45:54,192 INFO talento_tech - Iniciando prueba de login
+2026-12-04 23:45:54,537 INFO talento_tech - Pagina abierta correctamente
+2026-12-04 23:45:54,750 INFO talento_tech - Ingreso de credenciales
+2026-12-04 23:45:54,780 INFO talento_tech - Prueba de mensaje de error valida
