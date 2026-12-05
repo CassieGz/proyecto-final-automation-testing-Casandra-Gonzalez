@@ -2,33 +2,36 @@
 name: Tests automatizados
 
 on:
-    push:
-        branches:
-            - main
+  push:
+    branches:
+      - main
 
 jobs:
-    run-tests:
-        runs-on: ubuntu-24.04
-        
-        steps:
-            - name: Descargar repositorio
-              uses: actions/checkout@v4
+  run-tests:
+    runs-on: ubuntu-24.04
 
-            - name: Configurar Python
-              uses: actions/setup-python@v5
-              with:
-                python-version: "3.12.10"
-                
-            - name: Instalar dependencias
-              run: |
-                python -m pip install --upgrade pip
-                pip install -r requirements.txt
-                
-            - name: Ejecutar pruebas
-              run: pytest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
 
-            - name: Guardar reporte como artefacto
-              uses: actions/upload-artifact@v4
-              with:
-                name: reporte-pytest-html
-                path: report.html
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Ejecutar pruebas
+        env:
+          REQRES_API_KEY: ${{ secrets.REQRES_API_KEY }}
+        run: pytest -v --html=reports/reporte.html --self-contained-html
+
+      - name: Guardar reporte como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pytest-html
+          path: reports/reporte.html
