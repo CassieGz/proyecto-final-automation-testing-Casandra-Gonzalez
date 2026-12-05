@@ -15,6 +15,10 @@ def step_usuario_en_login(context):
 @when('ingresa en inputs "{usuario}" y "{password}"')
 
 def step_ingresar_credenciales(context,usuario,password):
+    if usuario == "vacio":
+        usuario = ""
+    if password == "vacio":
+        password = ""
     context.login_page.ingresar_usuario(usuario)
     context.login_page.ingresar_password(password)
 
